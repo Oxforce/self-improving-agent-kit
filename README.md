@@ -80,10 +80,11 @@ your-project/
 ## What's inside
 
 ```
-templates/
+templates/            # English templates
 ├── memory/          # CORE, INDEX, entry examples with YAML front matter
 ├── prompts/         # reflection.md, verifier.md — copy-paste ready
 └── hooks/           # lifecycle_hooks.py — framework-agnostic reference
+templates_zh/         # 中文版模板,结构与 templates/ 完全相同
 docs/
 └── 构建自我改进的AI智能体.md   # full methodology (Chinese, ~13k words)
 ```

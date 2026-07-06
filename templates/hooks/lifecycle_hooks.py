@@ -1,19 +1,19 @@
 """Lifecycle hooks — framework-agnostic reference implementation.
 
-把关键环节从"自觉"升级为"制度"。两个钩子:
-  1. 会话开始:注入"先读记忆"提醒 + 盘点超期状态
-  2. 会话结束:实质性会话强制先反思再结束
+Turns the critical steps from "goodwill" into "process". Two hooks:
+  1. Session start: inject a "read memory first" reminder + overdue-review status
+  2. Session end: for substantial sessions, force reflection before ending
 
-三处防御,缺一不可:
-  - 复杂度阈值:纯闲聊/极短任务不打扰
-  - 单次标记:每个会话最多拦一次,避免死循环
-  - 故障安全:钩子自身出错必须静默放行,绝不阻塞正常工作
+Three defenses, all required:
+  - Complexity threshold: don't interrupt pure chat / trivial tasks
+  - One-shot marker: block at most once per session to avoid loops
+  - Fail-safe: if the hook itself errors, allow silently — never block real work
 
-适配说明(本文件是伪代码风格的参考实现,不能直接运行):
-  - Claude Code: 映射到 hooks 配置的 SessionStart / Stop 事件,
-    以 JSON 输出 additionalContext / decision:block
-  - Cursor: 映射到 hooks.json 的对应事件脚本
-  - 自研框架: 映射到会话中间件
+Adaptation notes (this file is pseudocode-style reference, not directly runnable):
+  - Claude Code: map to the SessionStart / Stop hook events, emitting
+    additionalContext / decision:block as JSON
+  - Cursor: map to the corresponding event scripts in hooks.json
+  - Custom framework: map to session middleware
 """
 
 from datetime import date
@@ -31,31 +31,31 @@ def days_since_last_review() -> int:
 
 
 def on_session_start(context):
-    """钩子一:会话开始时注入记忆提醒。"""
+    """Hook 1: inject a memory reminder at session start."""
     try:
         days = days_since_last_review()
         reminder = (
-            f"开工前先读 {MEMORY_DIR}/CORE.md 与 {MEMORY_DIR}/INDEX.md。"
-            f"距上次记忆盘点已 {days} 天。"
+            f"Read {MEMORY_DIR}/CORE.md and {MEMORY_DIR}/INDEX.md before starting. "
+            f"It has been {days} days since the last memory review."
         )
         if days > REVIEW_INTERVAL_DAYS:
-            reminder += " 已超期,建议本次会话安排一次盘点。"
+            reminder += " Overdue — consider scheduling a review this session."
         return context.inject(reminder)
     except Exception:
-        return context.allow()  # 故障安全:钩子出错必须静默放行
+        return context.allow()  # fail-safe: on error, allow silently
 
 
 def on_session_end(context):
-    """钩子二:会话结束前拦截,强制反思。"""
+    """Hook 2: block session end to force reflection."""
     try:
         substantial = context.tool_call_count >= SUBSTANTIAL_TOOL_CALLS
         already_done = context.has_marker("reflection_done")
         if substantial and not already_done:
-            context.set_marker("reflection_done")  # 每会话最多拦一次
+            context.set_marker("reflection_done")  # block at most once per session
             return context.block(
-                "会话结束前请先执行反思复盘"
-                "(templates/prompts/reflection.md),完成后方可结束。"
+                "Before ending, run a reflection "
+                "(templates/prompts/reflection.md); finish it first."
             )
         return context.allow()
     except Exception:
-        return context.allow()  # 同上:改进机制绝不能卡死正常工作
+        return context.allow()  # same: the improvement system must never jam real work

@@ -1,25 +1,24 @@
-# 反思提示词(Reflection Prompt)
+# Reflection Prompt
 
-> 用法:实质性会话结束时,把以下内容发给智能体(或写进强制钩子的注入内容)。
-> English summary: end-of-session reflection — scan signals by confidence, dedupe
-> against existing memory, output a diff proposal; nothing is written without approval.
+> Usage: at the end of a substantial session, send the following to the agent (or wrap it as the injected content of an enforced hook).
+> It scans signals by confidence, dedupes against existing memory, and outputs a diff proposal — nothing is written without approval.
 
 ---
 
-本次会话已结束实质性工作,现在执行反思复盘。按以下步骤进行,不要跳步:
+The substantial work of this session is done. Now run a reflection. Follow every step, don't skip:
 
-1. 信号扫描:回顾本次交互,列出候选信号并标注置信度——
-   - 高(用户的纠正:"不对""应该用X""以后都…")
-   - 中(用户的确认:"很好""就这样""正是我要的")
-   - 低(反复出现但未被明说的模式)
+1. Signal scan: review the interaction and list candidate signals with confidence —
+   - High (user corrections: "no", "use X instead", "from now on always...")
+   - Medium (user confirmations: "great", "just like that", "exactly what I wanted")
+   - Low (patterns that recur but were never stated outright)
 
-2. 对照去重:将每条信号与 memory/INDEX.md 现有条目比对,标注:
-   - [新增] 全新教训 → 起草新记忆文件
-   - [印证] 已有记忆的再次验证 → 对应条目 verified_count +1
-   - [冲突] 与已有记忆矛盾 → 不要修改,单独列出请用户裁决
+2. Dedupe: compare each signal against existing entries in memory/INDEX.md and label:
+   - [new] a brand-new lesson -> draft a new memory file
+   - [confirms] re-verification of existing memory -> +1 to that entry's verified_count
+   - [conflict] contradicts existing memory -> do NOT edit; list it separately for the user to decide
 
-3. 输出提案:以 diff 形式呈现全部拟写入/拟修改内容,等待确认。
-   未经确认不得写入任何记忆文件。
+3. Output a proposal: present everything to be written/modified as a diff, and wait for confirmation.
+   Do not write to any memory file without approval.
 
-4. 如果本次会话没有值得沉淀的信号,明确说"本次无沉淀项"并说明理由,
-   不要为了产出而制造伪信号。
+4. If this session has nothing worth keeping, say "nothing to record this session" and explain why.
+   Do not manufacture fake signals just to produce output.

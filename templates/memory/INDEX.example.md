@@ -1,16 +1,16 @@
-# INDEX — 记忆索引
+# INDEX — memory index
 
-> 每条记忆一行。目的:让智能体不打开文件就能判断"这次任务该翻哪几页"。
-> 新增记忆文件时必须同步登记本表;归档时更新状态。
+> One line per memory. Purpose: let the agent judge "which pages to open for this task" without opening the files.
+> Register every new memory file here; update status on archival.
 
-| 文件 | 一句话描述 | 标签 | 状态 |
-|------|-----------|------|------|
-| pref-中文引号规范.md | 中文文档一律用「」,禁用英文引号 | 写作 | active |
-| lesson-交付前核对页码.md | 交付 PPT/文档前必须核对页码连续性 | 交付 | active |
+| File | One-line description | Tags | Status |
+|------|----------------------|------|--------|
+| pref-date-format.md | Always use ISO 8601 dates (YYYY-MM-DD) | writing | active |
+| lesson-check-page-numbers.md | Verify page numbering before delivering docs | delivery | active |
 
 <!--
-命名约定:类型前缀-主题.md
-  pref-  偏好    fact-  事实
-  lesson- 教训   obs-   观察(低置信度,未固化)
-状态:active / promoted(已晋升,保留作出处) / archived(已移入 archive/)
+Naming convention: type-prefix-topic.md
+  pref-   preference    fact-   fact
+  lesson- lesson        obs-    observation (low confidence, not yet solidified)
+Status: active / promoted (kept as source after promotion) / archived (moved to archive/)
 -->

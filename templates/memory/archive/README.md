@@ -1,9 +1,9 @@
-# archive — 归档区
+# archive — retired memories
 
-淘汰的记忆移到这里,**不删除**,保留可恢复性。
+Retired memories move here and are **never deleted**, preserving recoverability.
 
-归档时:原文件整体移入本目录,并在文件头部追加一行归档原因与日期,例如:
+When archiving: move the whole file here and prepend one line with the reason and date, e.g.:
 
 ```
-> archived: 2026-08-01 — 项目A已结束
+> archived: 2026-08-01 — Project A ended
 ```

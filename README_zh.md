@@ -41,8 +41,8 @@ git clone https://github.com/Oxforce/self-improving-agent-kit.git
 ```
 your-project/
 └── memory/
-    ├── CORE.md          ← 改自 templates/memory/CORE.example.md
-    ├── INDEX.md         ← 改自 templates/memory/INDEX.example.md
+    ├── CORE.md          ← 改自 templates_zh/memory/CORE.example.md
+    ├── INDEX.md         ← 改自 templates_zh/memory/INDEX.example.md
     ├── entries/         ← 一条记忆一个文件,见示例
     ├── domains/         ← 特定工作域的局部上下文,按需加载
     └── archive/         ← 淘汰的记忆归档于此,不删除
@@ -52,13 +52,13 @@ your-project/
 
 > 每次会话开始,先读 `memory/CORE.md` 和 `memory/INDEX.md`,再按任务相关性加载对应记忆条目。
 
-3. **实质性会话结束时反思。** 使用 [`templates/prompts/reflection.md`](templates/prompts/reflection.md):扫描信号(纠正 > 确认 > 观察)、与现有记忆去重、输出 **diff 提案——未经你确认不写入任何文件**。
+3. **实质性会话结束时反思。** 使用 [`templates_zh/prompts/reflection.md`](templates_zh/prompts/reflection.md):扫描信号(纠正 > 确认 > 观察)、与现有记忆去重、输出 **diff 提案——未经你确认不写入任何文件**。
 
 4. **周期性盘点。** 每 1-2 周,对每条记忆套用下方晋升规则:成熟的升入 CORE 或封装为技能,过期的归档。
 
-5. **关键交付物独立验证。** 用 [`templates/prompts/verifier.md`](templates/prompts/verifier.md) 开一个全新会话——它只看产物和验收标准,不看生产过程。独立验证稳定优于自我批评。
+5. **关键交付物独立验证。** 用 [`templates_zh/prompts/verifier.md`](templates_zh/prompts/verifier.md) 开一个全新会话——它只看产物和验收标准,不看生产过程。独立验证稳定优于自我批评。
 
-6. **(可选)用生命周期钩子强制执行。** [`templates/hooks/lifecycle_hooks.py`](templates/hooks/lifecycle_hooks.py) 是参考实现:会话开始注入记忆提醒,会话结束拦截强制反思。故障安全设计——钩子出错绝不阻塞正常工作。
+6. **(可选)用生命周期钩子强制执行。** [`templates_zh/hooks/lifecycle_hooks.py`](templates_zh/hooks/lifecycle_hooks.py) 是参考实现:会话开始注入记忆提醒,会话结束拦截强制反思。故障安全设计——钩子出错绝不阻塞正常工作。
 
 ## 晋升规则(记忆的新陈代谢)
 
