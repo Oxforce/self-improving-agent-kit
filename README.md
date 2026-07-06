@@ -2,7 +2,7 @@
 
 **Make any LLM agent smarter with every session — no fine-tuning, no GPUs, no vendor lock-in. Just organized files and enforced loops.**
 
-[中文文档](README_zh.md) · [Full methodology (zh)](docs/构建自我改进的AI智能体.md)
+[中文文档](README_zh.md) · [Full methodology (en)](docs/methodology_en.md) · [方法论全文 (zh)](docs/构建自我改进的AI智能体.md)
 
 ---
 
@@ -86,6 +86,7 @@ templates/            # English templates
 └── hooks/           # lifecycle_hooks.py — framework-agnostic reference
 templates_zh/         # 中文版模板,结构与 templates/ 完全相同
 docs/
+├── methodology_en.md               # full methodology (English)
 └── 构建自我改进的AI智能体.md   # full methodology (Chinese, ~13k words)
 ```
 
