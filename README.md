@@ -4,6 +4,8 @@
 
 [中文文档](README_zh.md) · [Full methodology (en)](docs/methodology_en.md) · [方法论全文 (zh)](docs/构建自我改进的AI智能体.md)
 
+> **Status: Stable Reference (`v0.1.0`)** — Complete, self-contained methodology and templates; no breaking updates or frequent churn planned. Works with `CLAUDE.md`, `AGENTS.md` (Codex / Antigravity / Cursor), or any file-reading agent runtime.
+
 ---
 
 ## The problem
@@ -48,7 +50,7 @@ your-project/
     └── archive/         ← retired memories go here, never deleted
 ```
 
-2. **Tell your agent to load memory first.** Add to your system instructions / project rules (Claude Code `CLAUDE.md`, Cursor rules, or any agent framework):
+2. **Tell your agent to load memory first.** Add to your system instructions / project rules (Claude Code `CLAUDE.md`, `AGENTS.md` for Codex / Antigravity / Cursor, Cursor rules, or any agent framework):
 
 > At the start of every session, read `memory/CORE.md` and `memory/INDEX.md`, then load only the entries relevant to the current task.
 
@@ -58,7 +60,7 @@ your-project/
 
 5. **Verify key deliverables.** Spawn a fresh session with [`templates/prompts/verifier.md`](templates/prompts/verifier.md) — it sees only the artifact and the acceptance criteria, never the producer's reasoning. Independent verification consistently beats self-critique.
 
-6. **(Optional) Enforce the loop with lifecycle hooks.** [`templates/hooks/lifecycle_hooks.py`](templates/hooks/lifecycle_hooks.py) is a reference implementation: inject a memory reminder at session start, block session end until reflection is done. Fail-safe by design — hook errors never block real work.
+6. **(Optional) Enforce the loop with lifecycle hooks.** [`templates/hooks/lifecycle_hooks.py`](templates/hooks/lifecycle_hooks.py) is a reference implementation: inject a memory reminder at session start, block session end until reflection is done. Fail-safe by design — hook errors never block real work. *(Practice note: in high-frequency daily workflows, replacing a blocking session-end hook with manual reflection plus a scheduled weekly review often lowers friction while keeping the same loop.)*
 
 ## Promotion rules (the metabolism)
 
@@ -98,9 +100,9 @@ Most "agents with memory" are stuck at L1–L2. The gap to L5 is not more memory
 
 ## License & support
 
-Code: [MIT](LICENSE). Documentation (`docs/`): CC BY-NC-SA 4.0.
+Code & templates: [MIT](LICENSE). Documentation (`docs/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-Created by **Haning** (GitHub [@Oxforce](https://github.com/Oxforce)) — I write about building practical AI agent systems.
+Created by **Haning** (GitHub [@Oxforce](https://github.com/Oxforce) · [haning.me](https://haning.me)) — I write about building practical AI agent systems.
 If this saved you time: [buy me a coffee](https://ifdian.net/a/haning) ☕
 
 > Transparency: the methodology doc was drafted with heavy AI assistance and refined & verified through the author's daily practice — which is exactly what this kit is about.

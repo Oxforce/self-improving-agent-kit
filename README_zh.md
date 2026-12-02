@@ -4,6 +4,8 @@
 
 [English](README.md) · [完整方法论文档](docs/构建自我改进的AI智能体.md)
 
+> **状态：稳定封版（`v0.1.0`）**——方法论全文与双语模板已完整自洽，作为长期参考基准保留，不再高频迭代。适用于 `CLAUDE.md`、`AGENTS.md`（Codex / Antigravity / Cursor）或任意支持读取项目文件的 Agent 客户端。
+
 ---
 
 ## 问题
@@ -48,7 +50,7 @@ your-project/
     └── archive/         ← 淘汰的记忆归档于此,不删除
 ```
 
-2. **让智能体开工先读记忆。** 在系统指令/项目规则里(Claude Code 的 `CLAUDE.md`、Cursor 规则,或任何框架)加入:
+2. **让智能体开工先读记忆。** 在系统指令/项目规则里（Claude Code 的 `CLAUDE.md`、Codex / Antigravity / Cursor 通用的 `AGENTS.md`、Cursor 规则，或任何框架）加入：
 
 > 每次会话开始,先读 `memory/CORE.md` 和 `memory/INDEX.md`,再按任务相关性加载对应记忆条目。
 
@@ -58,7 +60,7 @@ your-project/
 
 5. **关键交付物独立验证。** 用 [`templates_zh/prompts/verifier.md`](templates_zh/prompts/verifier.md) 开一个全新会话——它只看产物和验收标准,不看生产过程。独立验证稳定优于自我批评。
 
-6. **(可选)用生命周期钩子强制执行。** [`templates_zh/hooks/lifecycle_hooks.py`](templates_zh/hooks/lifecycle_hooks.py) 是参考实现:会话开始注入记忆提醒,会话结束拦截强制反思。故障安全设计——钩子出错绝不阻塞正常工作。
+6. **(可选)用生命周期钩子强制执行。** [`templates_zh/hooks/lifecycle_hooks.py`](templates_zh/hooks/lifecycle_hooks.py) 是参考实现：会话开始注入记忆提醒，会话结束拦截强制反思。故障安全设计——钩子出错绝不阻塞正常工作。（实战附注：高频日常使用时，若会话结束拦截的打断感偏强，可改为“手动复盘 + 每周定时盘点提案”，同样保留复利闭环。）
 
 ## 晋升规则(记忆的新陈代谢)
 
@@ -87,9 +89,9 @@ your-project/
 
 ## 许可与支持
 
-代码:[MIT](LICENSE)。文档(`docs/`):CC BY-NC-SA 4.0(署名-非商业-相同方式共享)。
+代码与模板：[MIT](LICENSE)。文档（`docs/`）：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)（署名-非商业-相同方式共享）。
 
-作者 **Haning**(GitHub [@Oxforce](https://github.com/Oxforce))，持续分享可落地的 AI 智能体系统实践。公众号:**Haning**(同名)。
+作者 **Haning**（GitHub [@Oxforce](https://github.com/Oxforce) · [haning.me](https://haning.me)），持续分享可落地的 AI 智能体系统实践。公众号：**Haning**（同名）。
 如果这个项目为你节省了时间:[爱发电](https://ifdian.net/a/haning) ☕
 
 > 透明说明:方法论文档由 AI 深度参与起草,经作者日常实践验证与修订——这本身就是本工具包方法论的活案例。
